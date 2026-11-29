@@ -29,19 +29,53 @@ grade [-o] NAME|PID [SECONDS]
   for a window manager, a terminal or a shell, whose children are
   programs of their own.
 
-## The grades
+## Grades, measured
 
-| Grade | Power | Example on the author's laptop |
-|---|---|---|
-| A | under 1 mW | a window manager at rest |
-| B | under 3 mW | a status bar that updates each second |
-| C | under 10 mW | |
-| D | under 30 mW | |
-| E | under 100 mW | a terminal dashboard with a chat pane |
-| F | under 300 mW | Claude Code sessions |
-| G | 300 mW or more | a browser tab playing a game |
+Graded on the author's Dell XPS 14 on 29 November 2026, with nobody
+using the machine: 30 seconds for a program at rest, 20 for a busy one. Each grade allows about three times the
+power of the one before it.
 
-Each step allows about three times the power of the one before it.
+The author's own programs, at rest:
+
+| Program | What it is | Grade | mW | Wakeups a second |
+|---|---|---|---|---|
+| tile `-o` | tiling window manager, in assembly | A | 0.0 | 0.0 |
+| bare `-o` | shell, in assembly | A | 0.0 | 0.0 |
+| scribe | text editor | A | 0.0 | 0.0 |
+| pointer | file manager | A | 0.0 | 0.0 |
+| yank | clipboard history | A | 0.0 | 0.0 |
+| astro | astronomy app | A | 0.0 | 0.0 |
+| torii | login-page finder for café Wi-Fi | A | 0.0 | 0.0 |
+| herald | desktop notifications | A | 0.0 | 0.0 |
+| roam | Wi-Fi and VPN | A | 0.0 | 0.0 |
+| drain | finds what drains the battery | A | 0.3 | 0.3 |
+| fleet `-o` | Claude Code session overview | A | 0.6 | 1.1 |
+| glass `-o` | terminal, in assembly, 27 windows | B | 1.1 | 2.8 |
+| strip | status bar | B | 1.8 | 8.4 |
+| frame | X display server, in assembly | C | 8.3 | 10.9 |
+| deck `-o` | terminal front for Claude Code | D | 11.1 | 2.1 |
+| gluon `-o` | mail, calendar and tasks | D | 12.3 | 1.4 |
+| gaze | web browser, with its open tabs | E | 72.7 | 69.0 |
+| deck | the same, with its Claude Code inside | F | 244.5 | 161.2 |
+
+Common Linux programs, at rest and busy:
+
+| Program | Doing what | Grade | mW | Wakeups a second |
+|---|---|---|---|---|
+| systemd-journald | system log, at rest | A | 0.0 | 0.0 |
+| wireplumber | sound routing, at rest | A | 0.6 | 0.3 |
+| NetworkManager | network, at rest | A | 0.7 | 0.9 |
+| pipewire | sound server, at rest | A | 0.7 | 0.7 |
+| upowerd | battery reports, at rest | B | 1.8 | 0.5 |
+| dbus-daemon | message bus, at rest | B | 2.5 | 2.3 |
+| thermald | temperature control, at rest | C | 4.5 | 5.1 |
+| syncthing | file sync, at rest | C | 5.6 | 35.9 |
+| postgres | database, at rest | D | 11.9 | 12.8 |
+| claude | several Claude Code sessions, waiting | G | 396.9 | 198.3 |
+| chrome | a page with a spinning box | G | 582.3 | 705.4 |
+| mpv | playing a 1080p video, no window | G | 1,075.9 | 350.7 |
+| gzip -9 | packing an endless stream | G | 4,099.2 | 8.4 |
+| ffmpeg | encoding 1080p video live | G | 11,017.5 | 1,813.7 |
 
 ## How it prices
 
