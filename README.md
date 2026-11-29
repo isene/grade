@@ -58,29 +58,29 @@ The author's own programs, at rest:
 | torii | login-page finder for café Wi-Fi | A | 0.0 | 0.0 |
 | herald | desktop notifications | A | 0.0 | 0.0 |
 | roam | Wi-Fi and VPN | A | 0.0 | 0.0 |
+| deck `-o` | terminal front for Claude Code | A | 0.0 | 0.0 |
 | drain | finds what drains the battery | A | 0.3 | 0.3 |
-| fleet `-o` | Claude Code session overview | A | 0.6 | 1.1 |
-| glass `-o` | terminal, in assembly, 27 windows | B | 1.1 | 2.8 |
-| strip | status bar | B | 1.8 | 8.4 |
-| frame | X display server, in assembly | C | 8.3 | 10.9 |
-| deck `-o` | terminal front for Claude Code | D | 11.1 | 2.1 |
-| gluon `-o` | mail, calendar and tasks | D | 12.3 | 1.4 |
-| gaze | web browser, with its open tabs | E | 72.7 | 69.0 |
-| deck | the same, with its Claude Code inside | F | 244.5 | 161.2 |
+| gaze | web browser, with its open tabs | B | 1.0 | 0.3 |
+| glass `-o` | terminal, in assembly, 27 windows | B | 1.1 | 1.6 |
+| frame | X display server, in assembly | C | 7.4 | 8.5 |
+| fleet `-o` | Claude Code session overview | D | 10.1 | 2.1 |
+| strip | status bar, with the small programs it runs | D | 11.8 | 7.8 |
+| gluon `-o` | mail, calendar and tasks, while its Claude pane wrote | D | 18.2 | 1.5 |
+| deck | the same, with a Claude Code session waiting inside | E | 69.5 | 34.2 |
 
 Common Linux programs, at rest and busy:
 
 | Program | Doing what | Grade | mW | Wakeups a second |
 |---|---|---|---|---|
 | systemd-journald | system log, at rest | A | 0.0 | 0.0 |
-| wireplumber | sound routing, at rest | A | 0.6 | 0.3 |
-| NetworkManager | network, at rest | A | 0.7 | 0.9 |
-| pipewire | sound server, at rest | A | 0.7 | 0.7 |
-| upowerd | battery reports, at rest | B | 1.8 | 0.5 |
-| dbus-daemon | message bus, at rest | B | 2.5 | 2.3 |
-| thermald | temperature control, at rest | C | 4.5 | 5.1 |
-| syncthing | file sync, at rest | C | 5.6 | 35.9 |
-| postgres | database, at rest | D | 11.9 | 12.8 |
+| pipewire | sound server, at rest | A | 0.4 | 0.4 |
+| wireplumber | sound routing, at rest | A | 0.5 | 0.1 |
+| NetworkManager | network, at rest | B | 1.0 | 1.0 |
+| postgres | database, at rest | B | 1.9 | 0.8 |
+| upowerd | battery reports, at rest | B | 2.3 | 1.1 |
+| dbus-daemon | message bus, at rest | B | 2.6 | 1.9 |
+| thermald | temperature control, at rest | C | 4.3 | 4.9 |
+| syncthing | file sync, at rest | D | 11.7 | 41.6 |
 | claude | several Claude Code sessions, waiting | G | 396.9 | 198.3 |
 | chrome | a page with a spinning box | G | 582.3 | 705.4 |
 | mpv | playing a 1080p video, no window | G | 1,075.9 | 350.7 |
@@ -91,7 +91,8 @@ Common Linux programs, at rest and busy:
 
 Each millisecond of processor time a second costs 4.1 mW. That figure
 was measured on a Dell XPS 14 in 2026; other laptops land near it. A
-process that ends while grade watches is not counted.
+child that ends while grade watches counts too: Linux adds its time to
+the process that collected it.
 
 ## Build
 
