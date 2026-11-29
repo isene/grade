@@ -1,0 +1,261 @@
+// grade: an energy label, A to G, for a program that is running.
+// It watches the program and everything it started for a while, adds up
+// the processor time they used, and prices it in milliwatts.
+
+reads "/proc/"
+uses "opts"
+
+Proc = type { pid : Int, ppid : Int, name : Str, prog : Str }
+
+// Milliwatts for each millisecond of processor time a second. Measured on
+// a Dell XPS 14 in 2026: every 100 ms a second costs 0.41 W.
+mw_per_ms() : Float {
+  4.1
+}
+
+// A is under 1 mW, and each letter after it allows about three times more.
+example grade_of(0.5) == "A"
+example grade_of(1.0) == "B"
+example grade_of(45.0) == "E"
+example grade_of(300.0) == "G"
+grade_of(mw : Float) : Str {
+  tops = [1.0, 3.0, 10.0, 30.0, 100.0, 300.0]
+  for i in 0..tops.length {
+    if mw < tops.at(i) {
+      return "ABCDEFG".at(i)
+    }
+  }
+  "G"
+}
+
+// The colour of each letter: green for A, through yellow, to red for G.
+example colour_of("A") == 28
+example colour_of("G") == 196
+colour_of(letter : Str) : Int {
+  colours = [28, 70, 148, 184, 214, 202, 196]
+  colours.at("ABCDEFG".find(letter))
+}
+
+example last_at("a)b)c", ")") == 3
+example last_at("abc", ")") == -1
+last_at(s : Str, t : Str) : Int {
+  i = s.length - 1
+  while i >= 0 {
+    if s.at(i) == t {
+      return i
+    }
+    i = i - 1
+  }
+  -1
+}
+
+// A line of /proc/<pid>/stat: "42 (its name) S 7 ...". The name may hold
+// spaces and brackets, so it ends at the last ")".
+example stat_name("42 (my (odd) prog) S 7 42") == "my (odd) prog"
+stat_name(stat : Str) : Str {
+  a = stat.find("(")
+  b = last_at(stat, ")")
+  if a < 0 || b < a {
+    return ""
+  }
+  stat.slice(a + 1, b)
+}
+
+example stat_parent("42 (my (odd) prog) S 7 42") == 7
+example stat_parent("junk") == -1
+stat_parent(stat : Str) : Int {
+  b = last_at(stat, ")")
+  if b < 0 || b + 2 > stat.length {
+    return -1
+  }
+  fs = stat.slice(b + 2).split(" ")
+  if fs.length < 2 || !fs.at(1).isInt {
+    return -1
+  }
+  fs.at(1).toInt
+}
+
+// The file name of the program, from its command line: "/usr/bin/foo" is "foo".
+example base_name("/usr/bin/foo") == "foo"
+example base_name("foo") == "foo"
+base_name(path : Str) : Str {
+  path.slice(last_at(path, "/") + 1)
+}
+
+// A process is the one asked for when its number, its name or its program's
+// file name is the word given. Linux cuts a name to 15 letters.
+matches(p : Proc, target : Str) : Bool {
+  if target.isInt {
+    return p.pid == target.toInt
+  }
+  short = target
+  if short.length > 15 {
+    short = short.slice(0, 15)
+  }
+  p.name == short || p.prog == target
+}
+
+test_matches() {
+  p = Proc(pid = 9, ppid = 1, name = "node", prog = "claude")
+  assert(matches(p, "9"))
+  assert(matches(p, "node"))
+  assert(matches(p, "claude"))
+  assert(!matches(p, "clau"))
+}
+
+procs(files : Files) : List[Proc] !IO {
+  out : List[Proc] = []
+  for d in files.list("/proc/") {
+    n = d.replace("/", "")
+    if d.endsWith("/") && n.isInt {
+      stat = files.read("/proc/" + n + "/stat")?
+      if stat != "" {
+        cmd = files.read("/proc/" + n + "/cmdline")?
+        prog = base_name(cmd.split(0.char).at(0))
+        out.push(Proc(pid = n.toInt, ppid = stat_parent(stat), name = stat_name(stat), prog = prog))
+      }
+    }
+  }
+  out
+}
+
+// The processes asked for, and with kids every process they started, and
+// so on down.
+family(ps : List[Proc], target : Str, kids : Bool) : List[Int] {
+  inside = Map()
+  for p in ps {
+    if matches(p, target) {
+      inside.set(p.pid.toStr, 1)
+    }
+  }
+  grew = kids
+  while grew {
+    grew = false
+    for p in ps {
+      k = p.pid.toStr
+      if !inside.has(k) && inside.has(p.ppid.toStr) {
+        inside.set(k, 1)
+        grew = true
+      }
+    }
+  }
+  pids : List[Int] = []
+  for p in ps {
+    if inside.has(p.pid.toStr) {
+      pids.push(p.pid)
+    }
+  }
+  pids
+}
+
+test_family() {
+  ps = [Proc(pid = 1, ppid = 0, name = "init", prog = "init"), Proc(pid = 5, ppid = 1, name = "app", prog = "app"), Proc(pid = 6, ppid = 5, name = "sh", prog = "sh"), Proc(pid = 7, ppid = 6, name = "cc", prog = "cc"), Proc(pid = 8, ppid = 1, name = "other", prog = "other")]
+  assert(family(ps, "app", true) == [5, 6, 7])
+  assert(family(ps, "app", false) == [5])
+}
+
+// Each thread's processor time in nanoseconds, and how many times it has
+// been woken to run, from /proc/<pid>/task/<tid>/schedstat.
+sample(files : Files, pids : List[Int], ns : Map, runs : Map) !IO {
+  for pid in pids {
+    base = "/proc/" + pid.toStr + "/task/"
+    for t in files.list(base) {
+      tid = t.replace("/", "")
+      f = files.read(base + tid + "/schedstat")?.trim.split(" ")
+      if f.length >= 3 && f.at(0).isInt && f.at(2).isInt {
+        ns.set(tid, f.at(0).toInt)
+        runs.set(tid, f.at(2).toInt)
+      }
+    }
+  }
+}
+
+example one_place(3.14159) == "3.1"
+example one_place(0.04) == "0.0"
+example one_place(12.0) == "12.0"
+one_place(x : Float) : Str {
+  t = (x * 10.0).round.toInt
+  (t / 10).toStr + "." + (t % 10).toStr
+}
+
+example two_places(0.072) == "0.07"
+example two_places(5.5) == "5.50"
+two_places(x : Float) : Str {
+  t = (x * 100.0).round.toInt
+  (t / 100).toStr + "." + (t % 100).toStr.padLeft(2).replace(" ", "0")
+}
+
+example count_of(1, "process") == "1 process"
+example count_of(3, "thread") == "3 threads"
+count_of(n : Int, word : Str) : Str {
+  if n == 1 {
+    return "1 " + word
+  }
+  if word.endsWith("s") {
+    return n.toStr + " " + word + "es"
+  }
+  n.toStr + " " + word + "s"
+}
+
+usage() : Str {
+  <<END
+usage: grade [-o] NAME|PID [SECONDS]
+Watches a running program for SECONDS (30 if not given) and grades its
+power from A (under 1 mW) to G. It counts every process the program
+started too; -o counts only the processes named, for a window manager,
+a terminal or a shell, whose children are programs of their own.
+END
+}
+
+main(sys) {
+  o = opts.parse(sys.args, "o|only h|help", "")
+  if opts.has(o, "h") {
+    sys.screen.part(usage())
+    exit(0)
+  }
+  if o.bad != "" || o.rest.length < 1 || o.rest.length > 2 {
+    sys.screen.error(o.bad)
+    fail(usage().trim)
+  }
+  kids = !opts.has(o, "o")
+  target = o.rest.at(0)
+  secs = 30
+  if o.rest.length == 2 {
+    if !o.rest.at(1).isInt || o.rest.at(1).toInt < 1 {
+      fail("SECONDS must be a whole number above 0")
+    }
+    secs = o.rest.at(1).toInt
+  }
+  first = family(procs(sys.files), target, kids)
+  if first.length == 0 {
+    fail("no running program called " + target)
+  }
+  ns0 = Map()
+  runs0 = Map()
+  sample(sys.files, first, ns0, runs0)
+  t0 = sys.clock.millis
+  sys.screen.error("watching " + target + " for " + secs.toStr + " s")
+  sys.clock.sleep(secs * 1000)
+  now = family(procs(sys.files), target, kids)
+  ns1 = Map()
+  runs1 = Map()
+  sample(sys.files, now, ns1, runs1)
+  el = (sys.clock.millis - t0).toFloat / 1000.0
+  // A thread that started while watching used all of its time then, and
+  // a missing value counts as 0. A process that ended is not seen.
+  dns = 0
+  druns = 0
+  for k in ns1.keys {
+    dns = dns + ns1.get(k) - ns0.get(k)
+    druns = druns + runs1.get(k) - runs0.get(k)
+  }
+  ms = dns.toFloat / 1000000.0 / el
+  mw = ms * mw_per_ms()
+  letter = grade_of(mw)
+  esc = 27.char
+  sys.screen.print(target + ": " + count_of(now.length, "process") + ", " + count_of(ns1.keys.length, "thread") + ", " + one_place(el) + " s")
+  sys.screen.print("  CPU      " + one_place(ms) + " ms a second")
+  sys.screen.print("  Wakeups  " + one_place(druns.toFloat / el) + " a second")
+  sys.screen.print("  Power    " + one_place(mw) + " mW, " + two_places(mw * 24.0 / 1000.0) + " Wh a day")
+  sys.screen.print("  Grade    " + esc + "[1;38;5;" + colour_of(letter).toStr + "m" + letter + esc + "[0m   (A under 1 mW, B 3, C 10, D 30, E 100, F 300, G more)")
+}
