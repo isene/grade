@@ -5,9 +5,9 @@
 reads "/proc/"
 uses "opts"
 
-// ended is the processor time, in hundredths of a second, of the children
-// that have ended and been collected by this process.
-Proc = type { pid : Int, ppid : Int, name : Str, prog : Str, ended : Int }
+// own is the process's processor time, and ended that of the children it
+// has collected after they ended, both in hundredths of a second.
+Proc = type { pid : Int, ppid : Int, name : Str, prog : Str, own : Int, ended : Int }
 
 // Milliwatts for each millisecond of processor time a second. Measured on
 // a Dell XPS 14 in 2026: every 100 ms a second costs 0.41 W.
@@ -112,7 +112,7 @@ matches(p : Proc, target : Str) : Bool {
 }
 
 test_matches() {
-  p = Proc(pid = 9, ppid = 1, name = "node", prog = "claude", ended = 0)
+  p = Proc(pid = 9, ppid = 1, name = "node", prog = "claude", own = 0, ended = 0)
   assert(matches(p, "9"))
   assert(matches(p, "node"))
   assert(matches(p, "claude"))
@@ -128,8 +128,9 @@ procs(files : Files) : List[Proc] !IO {
       if stat != "" {
         cmd = files.read("/proc/" + n + "/cmdline")?
         prog = base_name(cmd.split(0.char).at(0))
+        own = stat_field(stat, 11) + stat_field(stat, 12)
         ended = stat_field(stat, 13) + stat_field(stat, 14)
-        out.push(Proc(pid = n.toInt, ppid = stat_parent(stat), name = stat_name(stat), prog = prog, ended = ended))
+        out.push(Proc(pid = n.toInt, ppid = stat_parent(stat), name = stat_name(stat), prog = prog, own = own, ended = ended))
       }
     }
   }
@@ -166,9 +167,55 @@ family(ps : List[Proc], target : Str, kids : Bool) : List[Int] {
 }
 
 test_family() {
-  ps = [Proc(pid = 1, ppid = 0, name = "init", prog = "init", ended = 0), Proc(pid = 5, ppid = 1, name = "app", prog = "app", ended = 0), Proc(pid = 6, ppid = 5, name = "sh", prog = "sh", ended = 0), Proc(pid = 7, ppid = 6, name = "cc", prog = "cc", ended = 0), Proc(pid = 8, ppid = 1, name = "other", prog = "other", ended = 0)]
+  ps = [Proc(pid = 1, ppid = 0, name = "init", prog = "init", own = 0, ended = 0), Proc(pid = 5, ppid = 1, name = "app", prog = "app", own = 0, ended = 0), Proc(pid = 6, ppid = 5, name = "sh", prog = "sh", own = 0, ended = 0), Proc(pid = 7, ppid = 6, name = "cc", prog = "cc", own = 0, ended = 0), Proc(pid = 8, ppid = 1, name = "other", prog = "other", own = 0, ended = 0)]
   assert(family(ps, "app", true) == [5, 6, 7])
   assert(family(ps, "app", false) == [5])
+}
+
+// The processor time, in hundredths of a second, of children that ended
+// while watching. They are gone from /proc, but Linux adds their time to
+// the process that collected them (a script a status bar starts every few
+// seconds, say). A child that was there at the first reading had used
+// time before it, and that part is taken off: a window open for a day
+// that closes while watching adds only its last seconds.
+ended_ticks(ps0 : List[Proc], ps1 : List[Proc], now : List[Int]) : Int {
+  before = Map()
+  for p in ps0 {
+    before.set(p.pid.toStr, p.ended)
+  }
+  alive = Map()
+  for p in ps1 {
+    alive.set(p.pid.toStr, 1)
+  }
+  early = Map()
+  for p in ps0 {
+    if !alive.has(p.pid.toStr) {
+      k = p.ppid.toStr
+      early.set(k, early.get(k) + p.own + p.ended)
+    }
+  }
+  total = 0
+  for p in ps1 {
+    k = p.pid.toStr
+    if before.has(k) && family_has(now, p.pid) {
+      d = p.ended - before.get(k) - early.get(k)
+      if d > 0 {
+        total = total + d
+      }
+    }
+  }
+  total
+}
+
+test_ended_ticks() {
+  // A bar (pid 5) collected a short script (pid 9, unseen at the first
+  // reading) and a day-old window (pid 6, 5000 used before watching,
+  // 2 while watching): 3 + 5002 more, of which 5003 - 5000 = 5 count.
+  ps0 = [Proc(pid = 5, ppid = 1, name = "bar", prog = "bar", own = 10, ended = 100), Proc(pid = 6, ppid = 5, name = "win", prog = "win", own = 5000, ended = 0)]
+  ps1 = [Proc(pid = 5, ppid = 1, name = "bar", prog = "bar", own = 11, ended = 5105)]
+  assert(ended_ticks(ps0, ps1, [5]) == 5)
+  // A process not graded adds nothing.
+  assert(ended_ticks(ps0, ps1, [7]) == 0)
 }
 
 family_has(pids : List[Int], pid : Int) : Bool {
@@ -270,25 +317,14 @@ main(sys) {
   sample(sys.files, now, ns1, runs1)
   el = (sys.clock.millis - t0).toFloat / 1000.0
   // A thread that started while watching used all of its time then, and
-  // a missing value counts as 0. A process that ended is not seen.
+  // a missing value counts as 0.
   dns = 0
   druns = 0
   for k in ns1.keys {
     dns = dns + ns1.get(k) - ns0.get(k)
     druns = druns + runs1.get(k) - runs0.get(k)
   }
-  // Children that ran and ended while watching (a script started every
-  // few seconds, say) are gone from /proc, but their time is added to the
-  // process that collected them. Linux counts it in hundredths of a second.
-  before = Map()
-  for p in ps0 {
-    before.set(p.pid.toStr, p.ended)
-  }
-  for p in ps1 {
-    if before.has(p.pid.toStr) && family_has(now, p.pid) {
-      dns = dns + (p.ended - before.get(p.pid.toStr)) * 10000000
-    }
-  }
+  dns = dns + ended_ticks(ps0, ps1, now) * 10000000
   ms = dns.toFloat / 1000000.0 / el
   mw = ms * mw_per_ms()
   letter = grade_of(mw)
