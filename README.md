@@ -59,14 +59,14 @@ The author's own programs, at rest:
 | herald | desktop notifications | A | 0.0 | 0.0 |
 | roam | Wi-Fi and VPN | A | 0.0 | 0.0 |
 | deck `-o` | terminal front for Claude Code | A | 0.0 | 0.0 |
+| deck | the same, with a Claude Code session waiting inside, paused after a minute | A | 0.0 | 0.0 |
 | drain | finds what drains the battery | A | 0.3 | 0.3 |
 | gaze | web browser, with its open tabs | A | 0.6 | 0.2 |
 | glass `-o` | terminal, in assembly, 27 windows | B | 1.1 | 1.5 |
-| strip | status bar, with the small programs it runs | C | 7.2 | 8.1 |
-| frame | X display server, in assembly | C | 8.0 | 8.1 |
-| fleet `-o` | Claude Code session overview, while sessions worked | C | 9.6 | 2.1 |
-| gluon `-o` | mail, calendar and tasks, with a Claude pane | D | 15.9 | 1.6 |
-| deck | the same, with a Claude Code session waiting inside | E | 69.5 | 34.2 |
+| fleet `-o` | Claude Code session overview | B | 1.3 | 0.1 |
+| gluon `-o` | mail, calendar and tasks, with a Claude pane | B | 1.3 | 0.3 |
+| frame | X display server, in assembly | B | 1.5 | 2.0 |
+| strip | status bar, with the small programs it runs | C | 6.3 | 2.1 |
 
 Common Linux programs, at rest and busy:
 
