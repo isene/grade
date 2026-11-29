@@ -1,6 +1,16 @@
 # grade
 
-An energy label for a running Linux program, from A to G.
+<img src="logo.svg" align="left" width="120" height="120" alt="grade logo">
+
+**An energy label for a running Linux program, from A to G.**
+
+[![Written in](https://img.shields.io/badge/written%20in-Simpler-blue)](https://github.com/isene/simpler)
+![Reads](https://img.shields.io/badge/reads-only%20%2Fproc-2ea44f)
+![Platform](https://img.shields.io/badge/platform-Linux-444)
+![License](https://img.shields.io/badge/license-Unlicense-green)
+![Stay Amazing](https://img.shields.io/badge/Stay-Amazing-important)
+
+<br clear="left"/>
 
 ```
 $ grade claude
