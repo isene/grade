@@ -94,6 +94,11 @@ was measured on a Dell XPS 14 in 2026; other laptops land near it. A
 child that ends while grade watches counts too, for the time it ran
 while watched: Linux adds its time to the process that collected it.
 
+## Install
+
+Download `grade-linux-x86_64` from the [latest release](https://github.com/isene/grade/releases/latest),
+make it runnable with `chmod +x grade-linux-x86_64`, and run it. It is one file that needs nothing else.
+
 ## Build
 
 grade is written in [Simpler](https://github.com/isene/simpler):
