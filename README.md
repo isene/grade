@@ -74,11 +74,11 @@ Common Linux programs, at rest and busy:
 |---|---|---|---|---|
 | pipewire | sound server, at rest | A | 0.0 | 0.0 |
 | wireplumber | sound routing, at rest | A | 0.0 | 0.0 |
-| systemd-journald | system log, at rest | A | 0.2 | 0.1 |
-| NetworkManager | network, at rest | A | 0.9 | 0.8 |
-| upowerd | battery reports, at rest | B | 1.4 | 0.5 |
-| dbus-daemon | message bus, at rest | B | 1.9 | 1.2 |
+| systemd-journald | system log, at rest | A | 0.0 | 0.0 |
+| dbus-daemon | message bus, at rest | A | 0.6 | 0.5 |
 | postgres | database, at rest | B | 2.0 | 0.8 |
+| NetworkManager | network, at rest | B | 2.1 | 1.8 |
+| upowerd | battery reports, at rest | B | 2.3 | 1.1 |
 | thermald | temperature control, at rest | C | 4.0 | 4.0 |
 | syncthing | file sync, at rest | C | 8.7 | 40.4 |
 | claude | several Claude Code sessions, waiting | G | 396.9 | 198.3 |
