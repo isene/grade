@@ -89,6 +89,12 @@ Common Linux programs, at rest and busy:
 | gzip -9 | packing an endless stream | G | 4,099.2 | 8.4 |
 | ffmpeg | encoding 1080p video live | G | 11,017.5 | 1,813.7 |
 
+## The energy league
+
+100 of the most-used Linux programs, graded A to G at rest: Flathub's 60 most installed desktop apps,
+21 terminal programs and 19 services. The table is at <https://isene.org/grade/>; the list, the script
+and the results are in [league/](league/).
+
 ## How it prices
 
 Each millisecond of processor time a second costs 4.1 mW. That figure

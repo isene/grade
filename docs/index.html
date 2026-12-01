@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The energy league: Linux programs graded A to G</title>
+<meta name="description" content="94 of the most-used Linux programs, graded A to G by the power they draw while nobody uses them.">
+<style>
+:root { --bg: #fdfcf8; --fg: #1c1c22; --dim: #5b5b66; --line: #e4e1d8; --head: #008700; --th: #eef6e8;
+  --desk: #1f6fd1; --term: #8a3fc7; --serv: #0d7f7f; }
+:root.dark { --bg: #121218; --fg: #e8e6e3; --dim: #a09ea8; --line: #2a2a34; --head: #4cc24c; --th: #1a2a1a;
+  --desk: #6fb0ff; --term: #c99bff; --serv: #5fd7d7; }
+body { margin: 0; padding: 1.5rem; background: var(--bg); color: var(--fg); font: 1rem/1.5 system-ui, sans-serif; }
+h1 { margin: 0 0 0.5rem; font-size: 2rem; color: var(--head); }
+p { max-width: 46rem; margin: 0.6rem 0; }
+.note { font-size: 0.85rem; color: var(--dim); }
+a { color: var(--desk); }
+button { float: right; font: inherit; font-size: 0.85rem; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 5px; padding: 0.2rem 0.7rem; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+th { text-align: left; background: var(--th); color: var(--head); }
+th, td { padding: 0.3rem 0.6rem; border-bottom: 1px solid var(--line); }
+td:first-child, td:nth-last-child(-n+2), th:nth-last-child(-n+2) { text-align: right; }
+.g { font-weight: 700; text-align: center; color: #000; }
+span.g { display: inline-block; min-width: 3rem; margin: 0 0.3rem 0.3rem 0; padding: 0.1rem 0.4rem; border-radius: 4px; }
+.A { background: #008700; color: #fff; } .B { background: #5faf00; } .C { background: #afd700; }
+.D { background: #d7d700; } .E { background: #ffaf00; } .F { background: #ff5f00; } .G { background: #e00000; color: #fff; }
+.k.flatpak { color: var(--desk); } .k.tui { color: var(--term); } .k.daemon, .k.host { color: var(--serv); }
+</style>
+</head>
+<body>
+<button id="mode" type="button">Light / dark</button>
+<h1>The energy league</h1>
+<p>94 of the most-used Linux programs, graded A to G by the power they draw while nobody uses them.
+A program at A draws under 1 mW. Each grade after it allows about three times as much.</p>
+<p><span class="g A">A 50</span> <span class="g B">B 6</span> <span class="g C">C 4</span> <span class="g D">D 8</span> <span class="g E">E 9</span> <span class="g F">F 7</span> <span class="g G">G 10</span></p>
+<table>
+<tr><th>#</th><th>Grade</th><th>Program</th><th>What it is</th><th>Type</th><th>mW</th><th>Wakeups a second</th></tr>
+<tr><td>1</td><td class="g A">A</td><td>VLC</td><td>VLC media player, the open-source multimedia player</td><td class="k flatpak">Desktop app</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>2</td><td class="g A">A</td><td>Steam</td><td>Launcher for the Steam software distribution service</td><td class="k flatpak">Desktop app</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>3</td><td class="g A">A</td><td>qBittorrent</td><td>An open-source Bittorrent client</td><td class="k flatpak">Desktop app</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>4</td><td class="g A">A</td><td>ProtonUp-Qt</td><td>Install Wine- and Proton-based compatibility tools</td><td class="k flatpak">Desktop app</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>5</td><td class="g A">A</td><td>Kdenlive</td><td>Video editor</td><td class="k flatpak">Desktop app</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>6</td><td class="g A">A</td><td>Fedora Media Writer</td><td>Create a Fedora live USB drive</td><td class="k flatpak">Desktop app</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>7</td><td class="g A">A</td><td>OrcaSlicer</td><td>Get even more perfect prints!</td><td class="k flatpak">Desktop app</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>8</td><td class="g A">A</td><td>KeePassXC</td><td>Secure and Full-featured Password Manager</td><td class="k flatpak">Desktop app</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>9</td><td class="g A">A</td><td>Bash</td><td>shell</td><td class="k tui">Terminal</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>10</td><td class="g A">A</td><td>Zsh</td><td>shell</td><td class="k tui">Terminal</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>11</td><td class="g A">A</td><td>fish</td><td>shell</td><td class="k tui">Terminal</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>12</td><td class="g A">A</td><td>Vim</td><td>text editor</td><td class="k tui">Terminal</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>13</td><td class="g A">A</td><td>Neovim</td><td>text editor</td><td class="k tui">Terminal</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>14</td><td class="g A">A</td><td>Emacs</td><td>text editor, in the terminal</td><td class="k tui">Terminal</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>15</td><td class="g A">A</td><td>nano</td><td>text editor</td><td class="k tui">Terminal</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>16</td><td class="g A">A</td><td>tmux</td><td>terminal multiplexer</td><td class="k tui">Terminal</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>17</td><td class="g A">A</td><td>GNU Screen</td><td>terminal multiplexer</td><td class="k tui">Terminal</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>18</td><td class="g A">A</td><td>Midnight Commander</td><td>file manager</td><td class="k tui">Terminal</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>19</td><td class="g A">A</td><td>Irssi</td><td>chat client</td><td class="k tui">Terminal</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>20</td><td class="g A">A</td><td>Newsboat</td><td>RSS reader</td><td class="k tui">Terminal</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>21</td><td class="g A">A</td><td>cmus</td><td>music player</td><td class="k tui">Terminal</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>22</td><td class="g A">A</td><td>less</td><td>pager, showing a file</td><td class="k tui">Terminal</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>23</td><td class="g A">A</td><td>CUPS</td><td>printing service</td><td class="k daemon">Service</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>24</td><td class="g A">A</td><td>cron</td><td>task scheduler</td><td class="k daemon">Service</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>25</td><td class="g A">A</td><td>OpenSSH server</td><td>remote login service</td><td class="k daemon">Service</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>26</td><td class="g A">A</td><td>rsyslog</td><td>system log</td><td class="k daemon">Service</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>27</td><td class="g A">A</td><td>systemd-udevd</td><td>device manager</td><td class="k host">Service</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>28</td><td class="g A">A</td><td>systemd-logind</td><td>login manager</td><td class="k host">Service</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>29</td><td class="g A">A</td><td>systemd-timesyncd</td><td>clock sync</td><td class="k host">Service</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>30</td><td class="g A">A</td><td>PipeWire</td><td>sound server</td><td class="k host">Service</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>31</td><td class="g A">A</td><td>WirePlumber</td><td>sound routing</td><td class="k host">Service</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>32</td><td class="g A">A</td><td>pipewire-pulse</td><td>PulseAudio for PipeWire</td><td class="k host">Service</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>33</td><td class="g A">A</td><td>UDisks</td><td>disk mounting</td><td class="k host">Service</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>34</td><td class="g A">A</td><td>Gear Lever</td><td>Manage AppImages</td><td class="k flatpak">Desktop app</td><td>0.0</td><td>0.1</td></tr>
+<tr><td>35</td><td class="g A">A</td><td>melonDS</td><td>Nintendo DS and DSi emulator</td><td class="k flatpak">Desktop app</td><td>0.0</td><td>0.1</td></tr>
+<tr><td>36</td><td class="g A">A</td><td>wpa_supplicant</td><td>Wi-Fi</td><td class="k host">Service</td><td>0.0</td><td>0.1</td></tr>
+<tr><td>37</td><td class="g A">A</td><td>Bottles</td><td>Run Windows software</td><td class="k flatpak">Desktop app</td><td>0.1</td><td>0.1</td></tr>
+<tr><td>38</td><td class="g A">A</td><td>Krita</td><td>Digital Painting, Creative Freedom</td><td class="k flatpak">Desktop app</td><td>0.1</td><td>0.1</td></tr>
+<tr><td>39</td><td class="g A">A</td><td>NetworkManager</td><td>network</td><td class="k host">Service</td><td>0.1</td><td>0.2</td></tr>
+<tr><td>40</td><td class="g A">A</td><td>polkit</td><td>permissions</td><td class="k host">Service</td><td>0.1</td><td>0.3</td></tr>
+<tr><td>41</td><td class="g A">A</td><td>micro</td><td>text editor</td><td class="k tui">Terminal</td><td>0.1</td><td>0.5</td></tr>
+<tr><td>42</td><td class="g A">A</td><td>Prism Launcher</td><td>Custom Minecraft Launcher to easily manage multiple Minecraft installations at once</td><td class="k flatpak">Desktop app</td><td>0.2</td><td>0.1</td></tr>
+<tr><td>43</td><td class="g A">A</td><td>systemd-journald</td><td>system log</td><td class="k host">Service</td><td>0.2</td><td>0.2</td></tr>
+<tr><td>44</td><td class="g A">A</td><td>LibreOffice</td><td>The LibreOffice productivity suite</td><td class="k flatpak">Desktop app</td><td>0.2</td><td>0.5</td></tr>
+<tr><td>45</td><td class="g A">A</td><td>Telegram</td><td>New era of messaging</td><td class="k flatpak">Desktop app</td><td>0.3</td><td>0.3</td></tr>
+<tr><td>46</td><td class="g A">A</td><td>Google Chrome</td><td>The browser built to be yours</td><td class="k flatpak">Desktop app</td><td>0.3</td><td>0.4</td></tr>
+<tr><td>47</td><td class="g A">A</td><td>systemd-resolved</td><td>name lookups</td><td class="k host">Service</td><td>0.3</td><td>0.4</td></tr>
+<tr><td>48</td><td class="g A">A</td><td>Flatseal</td><td>Manage Flatpak permissions</td><td class="k flatpak">Desktop app</td><td>0.4</td><td>0.9</td></tr>
+<tr><td>49</td><td class="g A">A</td><td>Minder</td><td>Create, develop and visualize your ideas</td><td class="k flatpak">Desktop app</td><td>0.7</td><td>0.5</td></tr>
+<tr><td>50</td><td class="g A">A</td><td>NeoMutt</td><td>mail client</td><td class="k tui">Terminal</td><td>0.7</td><td>1.0</td></tr>
+<tr><td>51</td><td class="g B">B</td><td>Fightcade</td><td>Play arcade games online</td><td class="k flatpak">Desktop app</td><td>1.2</td><td>1.2</td></tr>
+<tr><td>52</td><td class="g B">B</td><td>ranger</td><td>file manager</td><td class="k tui">Terminal</td><td>1.4</td><td>0.5</td></tr>
+<tr><td>53</td><td class="g B">B</td><td>WeeChat</td><td>chat client</td><td class="k tui">Terminal</td><td>1.7</td><td>2.9</td></tr>
+<tr><td>54</td><td class="g B">B</td><td>KiCad</td><td>An EDA suite for schematic and circuit board design</td><td class="k flatpak">Desktop app</td><td>1.9</td><td>0.6</td></tr>
+<tr><td>55</td><td class="g B">B</td><td>GNU Image Manipulation Program</td><td>High-end image creation and manipulation</td><td class="k flatpak">Desktop app</td><td>2.2</td><td>1.4</td></tr>
+<tr><td>56</td><td class="g B">B</td><td>UPower</td><td>battery reports</td><td class="k host">Service</td><td>2.7</td><td>1.1</td></tr>
+<tr><td>57</td><td class="g C">C</td><td>Lutris</td><td>Video game preservation platform</td><td class="k flatpak">Desktop app</td><td>4.4</td><td>0.8</td></tr>
+<tr><td>58</td><td class="g C">C</td><td>Stremio</td><td>Freedom to Stream</td><td class="k flatpak">Desktop app</td><td>6.3</td><td>6.9</td></tr>
+<tr><td>59</td><td class="g C">C</td><td>Vesktop</td><td>Customizable Discord client</td><td class="k flatpak">Desktop app</td><td>7.7</td><td>5.7</td></tr>
+<tr><td>60</td><td class="g C">C</td><td>Zen</td><td>Stay focused, browse faster</td><td class="k flatpak">Desktop app</td><td>9.4</td><td>23.2</td></tr>
+<tr><td>61</td><td class="g D">D</td><td>top</td><td>process viewer</td><td class="k tui">Terminal</td><td>12.0</td><td>0.6</td></tr>
+<tr><td>62</td><td class="g D">D</td><td>Brave</td><td>Fast Internet, AI, Adblock</td><td class="k flatpak">Desktop app</td><td>12.0</td><td>13.3</td></tr>
+<tr><td>63</td><td class="g D">D</td><td>Whatsie</td><td>Feature-rich WhatsApp Web client for the Linux desktop</td><td class="k flatpak">Desktop app</td><td>14.8</td><td>10.7</td></tr>
+<tr><td>64</td><td class="g D">D</td><td>systemd</td><td>service manager (PID 1)</td><td class="k host">Service</td><td>20.9</td><td>0.3</td></tr>
+<tr><td>65</td><td class="g D">D</td><td>Obsidian</td><td>Markdown-based knowledge base</td><td class="k flatpak">Desktop app</td><td>24.1</td><td>18.4</td></tr>
+<tr><td>66</td><td class="g D">D</td><td>Firefox</td><td>Fast, Private &amp; Safe Web Browser</td><td class="k flatpak">Desktop app</td><td>25.7</td><td>11.9</td></tr>
+<tr><td>67</td><td class="g D">D</td><td>Thunderbird</td><td>Thunderbird is a free and open source email, newsfeed, chat, and calendaring client</td><td class="k flatpak">Desktop app</td><td>25.8</td><td>18.5</td></tr>
+<tr><td>68</td><td class="g D">D</td><td>FreeTube</td><td>Watch YouTube privately</td><td class="k flatpak">Desktop app</td><td>27.2</td><td>15.0</td></tr>
+<tr><td>69</td><td class="g E">E</td><td>btop</td><td>system monitor</td><td class="k tui">Terminal</td><td>31.0</td><td>20.4</td></tr>
+<tr><td>70</td><td class="g E">E</td><td>htop</td><td>process viewer</td><td class="k tui">Terminal</td><td>33.5</td><td>0.9</td></tr>
+<tr><td>71</td><td class="g E">E</td><td>Bambu Studio</td><td>Get perfect 3D prints!</td><td class="k flatpak">Desktop app</td><td>52.0</td><td>33.1</td></tr>
+<tr><td>72</td><td class="g E">E</td><td>Resources</td><td>Keep an eye on system resources</td><td class="k flatpak">Desktop app</td><td>61.7</td><td>22.1</td></tr>
+<tr><td>73</td><td class="g E">E</td><td>FreeCAD</td><td>An open source parametric 3D CAD modeler</td><td class="k flatpak">Desktop app</td><td>64.7</td><td>48.2</td></tr>
+<tr><td>74</td><td class="g E">E</td><td>ProtonPlus</td><td>Manage compatibility tools</td><td class="k flatpak">Desktop app</td><td>66.1</td><td>61.2</td></tr>
+<tr><td>75</td><td class="g E">E</td><td>Microsoft Edge</td><td>Introducing the new Microsoft Edge web browser. It’s time to expect more. More privacy. More control. More productivity. More value</td><td class="k flatpak">Desktop app</td><td>78.3</td><td>81.5</td></tr>
+<tr><td>76</td><td class="g E">E</td><td>dbus-daemon</td><td>message bus</td><td class="k host">Service</td><td>90.9</td><td>156.5</td></tr>
+<tr><td>77</td><td class="g E">E</td><td>Chromium Web Browser</td><td>The web browser from Chromium project</td><td class="k flatpak">Desktop app</td><td>99.5</td><td>106.9</td></tr>
+<tr><td>78</td><td class="g F">F</td><td>PeaZip</td><td>Free file archiver utility</td><td class="k flatpak">Desktop app</td><td>102.3</td><td>101.4</td></tr>
+<tr><td>79</td><td class="g F">F</td><td>Discord</td><td>Talk, play, hang out</td><td class="k flatpak">Desktop app</td><td>108.4</td><td>59.7</td></tr>
+<tr><td>80</td><td class="g F">F</td><td>Bitwarden Password Manager</td><td>Secure your digital life</td><td class="k flatpak">Desktop app</td><td>115.2</td><td>94.3</td></tr>
+<tr><td>81</td><td class="g F">F</td><td>PrimeHack</td><td>Dolphin Emu fork for various Metroid Prime mods</td><td class="k flatpak">Desktop app</td><td>124.1</td><td>1,099.3</td></tr>
+<tr><td>82</td><td class="g F">F</td><td>Dolphin Emulator</td><td>GameCube / Wii / Triforce Emulator</td><td class="k flatpak">Desktop app</td><td>126.9</td><td>1,097.7</td></tr>
+<tr><td>83</td><td class="g F">F</td><td>RustDesk</td><td>Secure remote desktop access</td><td class="k flatpak">Desktop app</td><td>168.0</td><td>363.1</td></tr>
+<tr><td>84</td><td class="g F">F</td><td>OBS Studio</td><td>Live stream and record videos</td><td class="k flatpak">Desktop app</td><td>263.0</td><td>550.7</td></tr>
+<tr><td>85</td><td class="g G">G</td><td>xemu</td><td>Original Xbox Emulator</td><td class="k flatpak">Desktop app</td><td>341.1</td><td>1,299.5</td></tr>
+<tr><td>86</td><td class="g G">G</td><td>PPSSPP</td><td>A PlayStation Portable emulator</td><td class="k flatpak">Desktop app</td><td>343.5</td><td>126.9</td></tr>
+<tr><td>87</td><td class="g G">G</td><td>LibreWolf</td><td>LibreWolf Web Browser</td><td class="k flatpak">Desktop app</td><td>347.6</td><td>30.9</td></tr>
+<tr><td>88</td><td class="g G">G</td><td>Supermodel</td><td>A Sega Model 3 Arcade Emulator</td><td class="k flatpak">Desktop app</td><td>372.2</td><td>115.7</td></tr>
+<tr><td>89</td><td class="g G">G</td><td>Moonlight</td><td>Stream games and other applications from another PC running Sunshine or GeForce Experience</td><td class="k flatpak">Desktop app</td><td>373.9</td><td>112.7</td></tr>
+<tr><td>90</td><td class="g G">G</td><td>ScummVM</td><td>Interpreter for numerous adventure games and role-playing games</td><td class="k flatpak">Desktop app</td><td>413.8</td><td>215.2</td></tr>
+<tr><td>91</td><td class="g G">G</td><td>RetroArch</td><td>Frontend for emulators, game engines and media players</td><td class="k flatpak">Desktop app</td><td>543.4</td><td>358.6</td></tr>
+<tr><td>92</td><td class="g G">G</td><td>Heroic</td><td>Play Epic, GOG and Amazon Games</td><td class="k flatpak">Desktop app</td><td>1,030.4</td><td>1,184.0</td></tr>
+<tr><td>93</td><td class="g G">G</td><td>LocalSend</td><td>Share files to nearby devices</td><td class="k flatpak">Desktop app</td><td>1,238.3</td><td>588.5</td></tr>
+<tr><td>94</td><td class="g G">G</td><td>Mission Center</td><td>Monitor system resource usage</td><td class="k flatpak">Desktop app</td><td>5,243.5</td><td>1,089.8</td></tr>
+</table>
+<p class="note">Graded with <a href="https://github.com/isene/grade">grade</a> on a Dell XPS 14 on 1 December 2026.
+Each program ran alone. It was left for 30 seconds, then watched for 30.</p>
+<p class="note">The desktop apps are Flathub's 60 most installed last month, run from Flathub on a hidden screen
+that draws on the graphics chip and refreshes as a real one does. grade counts processor time only, so the
+graphics chip's own work is left out. An app at C or worse was graded a second time, and the lower reading counts,
+since a first start can fill caches: Firefox took 947 ms of processor time a second on its first start on the
+graphics chip, and 6 ms on the next. Apps that need a login were graded at their login screen.
+Terminal programs ran in tmux. The services ran on the laptop itself, or in the test container where the
+laptop has none.</p>
+<div class="note"><p>Did not start here: Bazaar, Spotify, ONLYOFFICE Desktop Editors, Visual Studio Code, Proton VPN, Easy Effects.</p></div>
+<p class="note">The list, the script and the results: <a href="https://github.com/isene/grade/tree/master/league">grade/league</a>.</p>
+<script>
+const root = document.documentElement, saved = localStorage.getItem("mode");
+if (saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) root.classList.add("dark");
+document.getElementById("mode").addEventListener("click", () =>
+  localStorage.setItem("mode", root.classList.toggle("dark") ? "dark" : "light"));
+</script>
+</body>
+</html>

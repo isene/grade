@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The energy league: Linux programs graded A to G</title>
+<meta name="description" content="{{N}} of the most-used Linux programs, graded A to G by the power they draw while nobody uses them.">
+<style>
+:root { --bg: #fdfcf8; --fg: #1c1c22; --dim: #5b5b66; --line: #e4e1d8; --head: #008700; --th: #eef6e8;
+  --desk: #1f6fd1; --term: #8a3fc7; --serv: #0d7f7f; }
+:root.dark { --bg: #121218; --fg: #e8e6e3; --dim: #a09ea8; --line: #2a2a34; --head: #4cc24c; --th: #1a2a1a;
+  --desk: #6fb0ff; --term: #c99bff; --serv: #5fd7d7; }
+body { margin: 0; padding: 1.5rem; background: var(--bg); color: var(--fg); font: 1rem/1.5 system-ui, sans-serif; }
+h1 { margin: 0 0 0.5rem; font-size: 2rem; color: var(--head); }
+p { max-width: 46rem; margin: 0.6rem 0; }
+.note { font-size: 0.85rem; color: var(--dim); }
+a { color: var(--desk); }
+button { float: right; font: inherit; font-size: 0.85rem; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 5px; padding: 0.2rem 0.7rem; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+th { text-align: left; background: var(--th); color: var(--head); }
+th, td { padding: 0.3rem 0.6rem; border-bottom: 1px solid var(--line); }
+td:first-child, td:nth-last-child(-n+2), th:nth-last-child(-n+2) { text-align: right; }
+.g { font-weight: 700; text-align: center; color: #000; }
+span.g { display: inline-block; min-width: 3rem; margin: 0 0.3rem 0.3rem 0; padding: 0.1rem 0.4rem; border-radius: 4px; }
+.A { background: #008700; color: #fff; } .B { background: #5faf00; } .C { background: #afd700; }
+.D { background: #d7d700; } .E { background: #ffaf00; } .F { background: #ff5f00; } .G { background: #e00000; color: #fff; }
+.k.flatpak { color: var(--desk); } .k.tui { color: var(--term); } .k.daemon, .k.host { color: var(--serv); }
+</style>
+</head>
+<body>
+<button id="mode" type="button">Light / dark</button>
+<h1>The energy league</h1>
+<p>{{N}} of the most-used Linux programs, graded A to G by the power they draw while nobody uses them.
+A program at A draws under 1 mW. Each grade after it allows about three times as much.</p>
+<p>{{TALLY}}</p>
+<table>
+<tr><th>#</th><th>Grade</th><th>Program</th><th>What it is</th><th>Type</th><th>mW</th><th>Wakeups a second</th></tr>
+{{ROWS}}
+</table>
+<p class="note">Graded with <a href="https://github.com/isene/grade">grade</a> on a Dell XPS 14 on {{DAY}}.
+Each program ran alone. It was left for 30 seconds, then watched for 30.</p>
+<p class="note">The desktop apps are Flathub's 60 most installed last month, run from Flathub on a hidden screen
+that draws on the graphics chip and refreshes as a real one does. grade counts processor time only, so the
+graphics chip's own work is left out. An app at C or worse was graded a second time, and the lower reading counts,
+since a first start can fill caches: Firefox took 947 ms of processor time a second on its first start on the
+graphics chip, and 6 ms on the next. Apps that need a login were graded at their login screen.
+Terminal programs ran in tmux. The services ran on the laptop itself, or in the test container where the
+laptop has none.</p>
+<div class="note">{{MISSING}}</div>
+<p class="note">The list, the script and the results: <a href="https://github.com/isene/grade/tree/master/league">grade/league</a>.</p>
+<script>
+const root = document.documentElement, saved = localStorage.getItem("mode");
+if (saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) root.classList.add("dark");
+document.getElementById("mode").addEventListener("click", () =>
+  localStorage.setItem("mode", root.classList.toggle("dark") ? "dark" : "light"));
+</script>
+</body>
+</html>

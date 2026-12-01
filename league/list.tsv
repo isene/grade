@@ -1,0 +1,101 @@
+# kind	target	name	what it is
+flatpak	org.mozilla.firefox	Firefox	Fast, Private & Safe Web Browser
+flatpak	com.google.Chrome	Google Chrome	The browser built to be yours
+flatpak	com.discordapp.Discord	Discord	Talk, play, hang out
+flatpak	com.brave.Browser	Brave	Fast Internet, AI, Adblock
+flatpak	com.usebottles.bottles	Bottles	Run Windows software
+flatpak	io.github.kolunmi.Bazaar	Bazaar	Discover and install apps
+flatpak	com.spotify.Client	Spotify	Online music streaming service
+flatpak	org.videolan.VLC	VLC	VLC media player, the open-source multimedia player
+flatpak	com.valvesoftware.Steam	Steam	Launcher for the Steam software distribution service
+flatpak	org.telegram.desktop	Telegram	New era of messaging
+flatpak	com.github.tchx84.Flatseal	Flatseal	Manage Flatpak permissions
+flatpak	com.obsproject.Studio	OBS Studio	Live stream and record videos
+flatpak	io.github.phase1geo.minder	Minder	Create, develop and visualize your ideas
+flatpak	com.heroicgameslauncher.hgl	Heroic	Play Epic, GOG and Amazon Games
+flatpak	org.kicad.KiCad	KiCad	An EDA suite for schematic and circuit board design
+flatpak	org.onlyoffice.desktopeditors	ONLYOFFICE Desktop Editors	Office productivity suite
+flatpak	it.mijorus.gearlever	Gear Lever	Manage AppImages
+flatpak	org.localsend.localsend_app	LocalSend	Share files to nearby devices
+flatpak	org.prismlauncher.PrismLauncher	Prism Launcher	Custom Minecraft Launcher to easily manage multiple Minecraft installations at once
+flatpak	org.libreoffice.LibreOffice	LibreOffice	The LibreOffice productivity suite
+flatpak	md.obsidian.Obsidian	Obsidian	Markdown-based knowledge base
+flatpak	org.ppsspp.PPSSPP	PPSSPP	A PlayStation Portable emulator
+flatpak	org.libretro.RetroArch	RetroArch	Frontend for emulators, game engines and media players
+flatpak	com.visualstudio.code	Visual Studio Code	Code editing. Redefined
+flatpak	org.qbittorrent.qBittorrent	qBittorrent	An open-source Bittorrent client
+flatpak	net.davidotek.pupgui2	ProtonUp-Qt	Install Wine- and Proton-based compatibility tools
+flatpak	net.lutris.Lutris	Lutris	Video game preservation platform
+flatpak	org.gimp.GIMP	GNU Image Manipulation Program	High-end image creation and manipulation
+flatpak	io.gitlab.librewolf-community	LibreWolf	LibreWolf Web Browser
+flatpak	org.DolphinEmu.dolphin-emu	Dolphin Emulator	GameCube / Wii / Triforce Emulator
+flatpak	app.zen_browser.zen	Zen	Stay focused, browse faster
+flatpak	org.chromium.Chromium	Chromium Web Browser	The web browser from Chromium project
+flatpak	com.protonvpn.www	Proton VPN	Secures your internet and protects your online privacy
+flatpak	com.vysp3r.ProtonPlus	ProtonPlus	Manage compatibility tools
+flatpak	io.missioncenter.MissionCenter	Mission Center	Monitor system resource usage
+flatpak	com.bitwarden.desktop	Bitwarden Password Manager	Secure your digital life
+flatpak	com.stremio.Stremio	Stremio	Freedom to Stream
+flatpak	net.kuribo64.melonDS	melonDS	Nintendo DS and DSi emulator
+flatpak	io.freetubeapp.FreeTube	FreeTube	Watch YouTube privately
+flatpak	org.kde.kdenlive	Kdenlive	Video editor
+flatpak	app.xemu.xemu	xemu	Original Xbox Emulator
+flatpak	org.fedoraproject.MediaWriter	Fedora Media Writer	Create a Fedora live USB drive
+flatpak	dev.vencord.Vesktop	Vesktop	Customizable Discord client
+flatpak	com.ktechpit.whatsie	Whatsie	Feature-rich WhatsApp Web client for the Linux desktop
+flatpak	com.rustdesk.RustDesk	RustDesk	Secure remote desktop access
+flatpak	com.bambulab.BambuStudio	Bambu Studio	Get perfect 3D prints!
+flatpak	org.mozilla.thunderbird	Thunderbird	Thunderbird is a free and open source email, newsfeed, chat, and calendaring client
+flatpak	org.kde.krita	Krita	Digital Painting, Creative Freedom
+flatpak	io.github.peazip.PeaZip	PeaZip	Free file archiver utility
+flatpak	com.microsoft.Edge	Microsoft Edge	Introducing the new Microsoft Edge web browser. It’s time to expect more. More privacy. More control. More productivity. More value
+flatpak	org.freecad.FreeCAD	FreeCAD	An open source parametric 3D CAD modeler
+flatpak	io.github.shiiion.primehack	PrimeHack	Dolphin Emu fork for various Metroid Prime mods
+flatpak	org.scummvm.ScummVM	ScummVM	Interpreter for numerous adventure games and role-playing games
+flatpak	com.supermodel3.Supermodel	Supermodel	A Sega Model 3 Arcade Emulator
+flatpak	com.moonlight_stream.Moonlight	Moonlight	Stream games and other applications from another PC running Sunshine or GeForce Experience
+flatpak	com.orcaslicer.OrcaSlicer	OrcaSlicer	Get even more perfect prints!
+flatpak	net.nokyan.Resources	Resources	Keep an eye on system resources
+flatpak	org.keepassxc.KeePassXC	KeePassXC	Secure and Full-featured Password Manager
+flatpak	com.github.wwmm.easyeffects	Easy Effects	Simple audio effects
+flatpak	com.fightcade.Fightcade	Fightcade	Play arcade games online
+tui	bash	Bash	shell
+tui	zsh	Zsh	shell
+tui	fish	fish	shell
+tui	vim	Vim	text editor
+tui	nvim	Neovim	text editor
+tui	emacs	Emacs	text editor, in the terminal
+tui	nano	nano	text editor
+tui	micro	micro	text editor
+tui	htop	htop	process viewer
+tui	btop	btop	system monitor
+tui	top	top	process viewer
+tui	tmux	tmux	terminal multiplexer
+tui	screen	GNU Screen	terminal multiplexer
+tui	ranger	ranger	file manager
+tui	mc	Midnight Commander	file manager
+tui	weechat	WeeChat	chat client
+tui	irssi	Irssi	chat client
+tui	newsboat	Newsboat	RSS reader
+tui	cmus	cmus	music player
+tui	neomutt	NeoMutt	mail client
+tui	less	less	pager, showing a file
+daemon	cupsd	CUPS	printing service
+daemon	cron	cron	task scheduler
+daemon	sshd	OpenSSH server	remote login service
+daemon	rsyslogd	rsyslog	system log
+host	systemd	systemd	service manager (PID 1)
+host	systemd-journal	systemd-journald	system log
+host	systemd-udevd	systemd-udevd	device manager
+host	systemd-logind	systemd-logind	login manager
+host	systemd-resolve	systemd-resolved	name lookups
+host	systemd-timesyn	systemd-timesyncd	clock sync
+host	dbus-daemon	dbus-daemon	message bus
+host	NetworkManager	NetworkManager	network
+host	wpa_supplicant	wpa_supplicant	Wi-Fi
+host	pipewire	PipeWire	sound server
+host	wireplumber	WirePlumber	sound routing
+host	pipewire-pulse	pipewire-pulse	PulseAudio for PipeWire
+host	polkitd	polkit	permissions
+host	upowerd	UPower	battery reports
+host	udisksd	UDisks	disk mounting

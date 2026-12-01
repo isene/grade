@@ -1,0 +1,101 @@
+# row	kind	target	name	what	grade	mW	wakeups	cpu ms	note
+1	flatpak	org.mozilla.firefox	Firefox	Fast, Private & Safe Web Browser	D	25.7	11.9	6.3	
+2	flatpak	com.google.Chrome	Google Chrome	The browser built to be yours	A	0.3	0.4	0.1	
+3	flatpak	com.discordapp.Discord	Discord	Talk, play, hang out	F	108.4	59.7	26.4	
+4	flatpak	com.brave.Browser	Brave	Fast Internet, AI, Adblock	D	12.0	13.3	2.9	
+5	flatpak	com.usebottles.bottles	Bottles	Run Windows software	A	0.1	0.1	0.0	
+6	flatpak	io.github.kolunmi.Bazaar	Bazaar	Discover and install apps					did not start
+7	flatpak	com.spotify.Client	Spotify	Online music streaming service					did not start
+8	flatpak	org.videolan.VLC	VLC	VLC media player, the open-source multimedia player	A	0.0	0.0	0.0	
+9	flatpak	com.valvesoftware.Steam	Steam	Launcher for the Steam software distribution service	A	0.0	0.0	0.0	
+10	flatpak	org.telegram.desktop	Telegram	New era of messaging	A	0.3	0.3	0.1	
+11	flatpak	com.github.tchx84.Flatseal	Flatseal	Manage Flatpak permissions	A	0.4	0.9	0.1	
+12	flatpak	com.obsproject.Studio	OBS Studio	Live stream and record videos	F	263.0	550.7	64.2	
+13	flatpak	io.github.phase1geo.minder	Minder	Create, develop and visualize your ideas	A	0.7	0.5	0.2	
+14	flatpak	com.heroicgameslauncher.hgl	Heroic	Play Epic, GOG and Amazon Games	G	1030.4	1184.0	251.3	
+15	flatpak	org.kicad.KiCad	KiCad	An EDA suite for schematic and circuit board design	B	1.9	0.6	0.5	
+16	flatpak	org.onlyoffice.desktopeditors	ONLYOFFICE Desktop Editors	Office productivity suite					did not start
+17	flatpak	it.mijorus.gearlever	Gear Lever	Manage AppImages	A	0.0	0.1	0.0	
+18	flatpak	org.localsend.localsend_app	LocalSend	Share files to nearby devices	G	1238.3	588.5	302.0	
+19	flatpak	org.prismlauncher.PrismLauncher	Prism Launcher	Custom Minecraft Launcher to easily manage multiple Minecraft installations at once	A	0.2	0.1	0.0	
+20	flatpak	org.libreoffice.LibreOffice	LibreOffice	The LibreOffice productivity suite	A	0.2	0.5	0.1	
+21	flatpak	md.obsidian.Obsidian	Obsidian	Markdown-based knowledge base	D	24.1	18.4	5.9	
+22	flatpak	org.ppsspp.PPSSPP	PPSSPP	A PlayStation Portable emulator	G	343.5	126.9	83.8	
+23	flatpak	org.libretro.RetroArch	RetroArch	Frontend for emulators, game engines and media players	G	543.4	358.6	132.5	
+24	flatpak	com.visualstudio.code	Visual Studio Code	Code editing. Redefined					did not start
+25	flatpak	org.qbittorrent.qBittorrent	qBittorrent	An open-source Bittorrent client	A	0.0	0.0	0.0	
+26	flatpak	net.davidotek.pupgui2	ProtonUp-Qt	Install Wine- and Proton-based compatibility tools	A	0.0	0.0	0.0	
+27	flatpak	net.lutris.Lutris	Lutris	Video game preservation platform	C	4.4	0.8	1.1	
+28	flatpak	org.gimp.GIMP	GNU Image Manipulation Program	High-end image creation and manipulation	B	2.2	1.4	0.5	
+29	flatpak	io.gitlab.librewolf-community	LibreWolf	LibreWolf Web Browser	G	347.6	30.9	84.8	
+30	flatpak	org.DolphinEmu.dolphin-emu	Dolphin Emulator	GameCube / Wii / Triforce Emulator	F	126.9	1097.7	31.0	
+31	flatpak	app.zen_browser.zen	Zen	Stay focused, browse faster	C	9.4	23.2	2.3	
+32	flatpak	org.chromium.Chromium	Chromium Web Browser	The web browser from Chromium project	E	99.5	106.9	24.3	
+33	flatpak	com.protonvpn.www	Proton VPN	Secures your internet and protects your online privacy					did not start
+34	flatpak	com.vysp3r.ProtonPlus	ProtonPlus	Manage compatibility tools	E	66.1	61.2	16.1	
+35	flatpak	io.missioncenter.MissionCenter	Mission Center	Monitor system resource usage	G	5243.5	1089.8	1278.9	
+36	flatpak	com.bitwarden.desktop	Bitwarden Password Manager	Secure your digital life	F	115.2	94.3	28.1	
+37	flatpak	com.stremio.Stremio	Stremio	Freedom to Stream	C	6.3	6.9	1.5	
+38	flatpak	net.kuribo64.melonDS	melonDS	Nintendo DS and DSi emulator	A	0.0	0.1	0.0	
+39	flatpak	io.freetubeapp.FreeTube	FreeTube	Watch YouTube privately	D	27.2	15.0	6.6	
+40	flatpak	org.kde.kdenlive	Kdenlive	Video editor	A	0.0	0.0	0.0	
+41	flatpak	app.xemu.xemu	xemu	Original Xbox Emulator	G	341.1	1299.5	83.2	
+42	flatpak	org.fedoraproject.MediaWriter	Fedora Media Writer	Create a Fedora live USB drive	A	0.0	0.0	0.0	
+43	flatpak	dev.vencord.Vesktop	Vesktop	Customizable Discord client	C	7.7	5.7	1.9	
+44	flatpak	com.ktechpit.whatsie	Whatsie	Feature-rich WhatsApp Web client for the Linux desktop	D	14.8	10.7	3.6	
+45	flatpak	com.rustdesk.RustDesk	RustDesk	Secure remote desktop access	F	168.0	363.1	41.0	
+46	flatpak	com.bambulab.BambuStudio	Bambu Studio	Get perfect 3D prints!	E	52.0	33.1	12.7	
+47	flatpak	org.mozilla.thunderbird	Thunderbird	Thunderbird is a free and open source email, newsfeed, chat, and calendaring client	D	25.8	18.5	6.3	
+48	flatpak	org.kde.krita	Krita	Digital Painting, Creative Freedom	A	0.1	0.1	0.0	
+49	flatpak	io.github.peazip.PeaZip	PeaZip	Free file archiver utility	F	102.3	101.4	25.0	
+50	flatpak	com.microsoft.Edge	Microsoft Edge	Introducing the new Microsoft Edge web browser. It’s time to expect more. More privacy. More control. More productivity. More value	E	78.3	81.5	19.1	
+51	flatpak	org.freecad.FreeCAD	FreeCAD	An open source parametric 3D CAD modeler	E	64.7	48.2	15.8	
+52	flatpak	io.github.shiiion.primehack	PrimeHack	Dolphin Emu fork for various Metroid Prime mods	F	124.1	1099.3	30.3	
+53	flatpak	org.scummvm.ScummVM	ScummVM	Interpreter for numerous adventure games and role-playing games	G	413.8	215.2	100.9	
+54	flatpak	com.supermodel3.Supermodel	Supermodel	A Sega Model 3 Arcade Emulator	G	372.2	115.7	90.8	
+55	flatpak	com.moonlight_stream.Moonlight	Moonlight	Stream games and other applications from another PC running Sunshine or GeForce Experience	G	373.9	112.7	91.2	
+56	flatpak	com.orcaslicer.OrcaSlicer	OrcaSlicer	Get even more perfect prints!	A	0.0	0.0	0.0	
+57	flatpak	net.nokyan.Resources	Resources	Keep an eye on system resources	E	61.7	22.1	15.0	
+58	flatpak	org.keepassxc.KeePassXC	KeePassXC	Secure and Full-featured Password Manager	A	0.0	0.0	0.0	
+59	flatpak	com.github.wwmm.easyeffects	Easy Effects	Simple audio effects					did not start
+60	flatpak	com.fightcade.Fightcade	Fightcade	Play arcade games online	B	1.2	1.2	0.3	
+61	tui	bash	Bash	shell	A	0.0	0.0	0.0	
+62	tui	zsh	Zsh	shell	A	0.0	0.0	0.0	
+63	tui	fish	fish	shell	A	0.0	0.0	0.0	
+64	tui	vim	Vim	text editor	A	0.0	0.0	0.0	
+65	tui	nvim	Neovim	text editor	A	0.0	0.0	0.0	
+66	tui	emacs	Emacs	text editor, in the terminal	A	0.0	0.0	0.0	
+67	tui	nano	nano	text editor	A	0.0	0.0	0.0	
+68	tui	micro	micro	text editor	A	0.1	0.5	0.0	
+69	tui	htop	htop	process viewer	E	33.5	0.9	8.2	
+70	tui	btop	btop	system monitor	E	31.0	20.4	7.6	
+71	tui	top	top	process viewer	D	12.0	0.6	2.9	
+72	tui	tmux	tmux	terminal multiplexer	A	0.0	0.0	0.0	
+73	tui	screen	GNU Screen	terminal multiplexer	A	0.0	0.0	0.0	
+74	tui	ranger	ranger	file manager	B	1.4	0.5	0.3	
+75	tui	mc	Midnight Commander	file manager	A	0.0	0.0	0.0	
+76	tui	weechat	WeeChat	chat client	B	1.7	2.9	0.4	
+77	tui	irssi	Irssi	chat client	A	0.0	0.0	0.0	
+78	tui	newsboat	Newsboat	RSS reader	A	0.0	0.0	0.0	
+79	tui	cmus	cmus	music player	A	0.0	0.0	0.0	
+80	tui	neomutt	NeoMutt	mail client	A	0.7	1.0	0.2	
+81	tui	less	less	pager, showing a file	A	0.0	0.0	0.0	
+82	daemon	cupsd	CUPS	printing service	A	0.0	0.0	0.0	
+83	daemon	cron	cron	task scheduler	A	0.0	0.0	0.0	
+84	daemon	sshd	OpenSSH server	remote login service	A	0.0	0.0	0.0	
+85	daemon	rsyslogd	rsyslog	system log	A	0.0	0.0	0.0	
+86	host	systemd	systemd	service manager (PID 1)	D	20.9	0.3	5.1	
+87	host	systemd-journal	systemd-journald	system log	A	0.2	0.2	0.0	
+88	host	systemd-udevd	systemd-udevd	device manager	A	0.0	0.0	0.0	
+89	host	systemd-logind	systemd-logind	login manager	A	0.0	0.0	0.0	
+90	host	systemd-resolve	systemd-resolved	name lookups	A	0.3	0.4	0.1	
+91	host	systemd-timesyn	systemd-timesyncd	clock sync	A	0.0	0.0	0.0	
+92	host	dbus-daemon	dbus-daemon	message bus	E	90.9	156.5	22.2	
+93	host	NetworkManager	NetworkManager	network	A	0.1	0.2	0.0	
+94	host	wpa_supplicant	wpa_supplicant	Wi-Fi	A	0.0	0.1	0.0	
+95	host	pipewire	PipeWire	sound server	A	0.0	0.0	0.0	
+96	host	wireplumber	WirePlumber	sound routing	A	0.0	0.0	0.0	
+97	host	pipewire-pulse	pipewire-pulse	PulseAudio for PipeWire	A	0.0	0.0	0.0	
+98	host	polkitd	polkit	permissions	A	0.1	0.3	0.0	
+99	host	upowerd	UPower	battery reports	B	2.7	1.1	0.6	
+100	host	udisksd	UDisks	disk mounting	A	0.0	0.0	0.0	
