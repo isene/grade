@@ -92,9 +92,8 @@ Common Linux programs, at rest and busy:
 ## The energy league
 
 100 of the most-used Linux programs, graded A to G at rest: Flathub's 60 most installed desktop apps,
-21 terminal programs and 19 services, with the programs above among them. The table is at
-<https://isene.org/grade/>, with a search field; the list, the script
-and the results are in [league/](league/).
+21 terminal programs and 19 services. The page at <https://isene.org/grade/> shows them beside the
+author's own programs above, with a search field. The list, the script and the results are in [league/](league/).
 
 ## How it prices
 
