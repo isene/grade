@@ -7,7 +7,7 @@
     league.py retest      grade again the desktop apps at C or worse, or that did not start, and keep
                           the lower reading: a first start can fill caches (Firefox's first on the
                           graphics chip took 947 ms of processor time a second)
-    league.py page        write ../docs/index.html and the README table
+    league.py page        write ../docs/index.html, with the author's own programs from own.tsv
 
 Desktop apps run from Flathub in a Debian container, on a hidden display
 (frame :97, in memory only). frame lends them the graphics chip and keeps
@@ -204,16 +204,18 @@ KINDS = {"flatpak": "Desktop app", "tui": "Terminal", "daemon": "Service", "host
 
 
 def page() -> None:
-    """Write ../docs/index.html from results.tsv: every program, best first."""
+    """Write ../docs/index.html from results.tsv: every program, best first, with the
+    author's own programs from own.tsv among them. The count and the tally are the league's."""
     res = [ln.split("\t") for ln in (HERE / "results.tsv").read_text().splitlines()[1:]]
     ok = sorted((r for r in res if r[5]), key=lambda r: (float(r[6]), float(r[7])))
     count = {g: sum(r[5] == g for r in ok) for g in GRADES}
     day = time.strftime("%-d %B %Y", time.localtime((HERE / "results.tsv").stat().st_mtime))
     e = html.escape
+    own = [ln.split("\t") for ln in (HERE / "own.tsv").read_text().splitlines() if ln and not ln.startswith("#")]
     rows_html = "\n".join(
         f'<tr><td>{n}</td><td class="g {r[5]}">{r[5]}</td><td>{e(r[3])}</td><td>{e(r[4])}</td>'
-        f'<td class="k {r[1]}">{KINDS[r[1]]}</td><td>{float(r[6]):,.1f}</td><td>{float(r[7]):,.1f}</td></tr>'
-        for n, r in enumerate(ok, 1))
+        f'<td class="k {r[1]}">{e(KINDS.get(r[1], r[2]))}</td><td>{float(r[6]):,.1f}</td><td>{float(r[7]):,.1f}</td></tr>'
+        for n, r in enumerate(sorted(ok + own, key=lambda r: (float(r[6]), float(r[7]))), 1))
     missing = [r[3] for r in res if not r[5]]
     tally = " ".join(f'<span class="g {g}">{g} {count[g]}</span>' for g in GRADES)
     out = (HERE / "page.html").read_text()

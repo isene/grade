@@ -1,0 +1,21 @@
+# the author's own programs, graded 29 November 2026 (earth 1 December) on the laptop itself; see ../README.md
+# row	kind	suite	name	what	grade	mW	wakeups	cpu ms	note
+	own	CHasm	tile	tiling window manager	A	0.0	0.0		
+	own	CHasm	bare	shell	A	0.0	0.0		
+	own	Fe₂O₃	scribe	text editor	A	0.0	0.0		
+	own	Fe₂O₃	pointer	file manager	A	0.0	0.0		
+	own	Fe₂O₃	yank	clipboard history	A	0.0	0.0		
+	own	Fe₂O₃	astro	astronomy app	A	0.0	0.0		
+	own	Fe₂O₃	earth	the Earth through 4.5 billion years	A	0.0	0.0		
+	own	Fe₂O₃	torii	login-page finder for café Wi-Fi	A	0.0	0.0		
+	own	Fe₂O₃	herald	desktop notifications	A	0.0	0.0		
+	own	Fe₂O₃	roam	Wi-Fi and VPN	A	0.0	0.0		
+	own	Fe₂O₃	deck	terminal front for Claude Code	A	0.0	0.0		
+	own	Fe₂O₃	deck	the same, with a Claude Code session waiting inside, paused after a minute	A	0.0	0.0		
+	own	CHasm	glass	terminal, 3 windows	A	0.0	0.0		
+	own	Fe₂O₃	fleet	Claude Code session overview	A	0.0	0.0		
+	own	Fe₂O₃	gaze	web browser, with its open tabs	A	0.2	0.1		
+	own	Fe₂O₃	drain	finds what drains the battery	A	0.3	0.3		
+	own	Fe₂O₃	gluon	mail, calendar and tasks, with a Claude pane	A	0.5	0.3		
+	own	CHasm	frame	X display server	A	0.6	1.2		
+	own	CHasm	strip	status bar, with the small programs it runs	C	6.2	1.6		
