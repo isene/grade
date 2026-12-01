@@ -41,7 +41,8 @@ grade [-o] NAME|PID [SECONDS]
 
 ## Grades, measured
 
-Graded on the author's Dell XPS 14 on 29 November 2026, with nobody
+Graded on the author's Dell XPS 14 on 29 November 2026 (earth on 1
+December), with nobody
 using the machine: 30 seconds for a program at rest, 20 for a busy one. Each grade allows about three times the
 power of the one before it.
 
@@ -55,6 +56,7 @@ The author's own programs, at rest:
 | pointer | file manager | A | 0.0 | 0.0 |
 | yank | clipboard history | A | 0.0 | 0.0 |
 | astro | astronomy app | A | 0.0 | 0.0 |
+| earth | the Earth through 4.5 billion years | A | 0.0 | 0.0 |
 | torii | login-page finder for café Wi-Fi | A | 0.0 | 0.0 |
 | herald | desktop notifications | A | 0.0 | 0.0 |
 | roam | Wi-Fi and VPN | A | 0.0 | 0.0 |
