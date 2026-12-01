@@ -13,11 +13,14 @@
 body { margin: 0; padding: 1.5rem; background: var(--bg); color: var(--fg); font: 1rem/1.5 system-ui, sans-serif; }
 h1 { margin: 0 0 0.5rem; font-size: 2rem; color: var(--head); }
 p { max-width: 46rem; margin: 0.6rem 0; }
+.logo { float: left; margin: 0 1.2rem 0.5rem 0; }
+@media (max-width: 30rem) { .logo svg { width: 72px; height: 72px; } h1 { font-size: 1.6rem; } }
+th, td.k { white-space: nowrap; }
 .note { font-size: 0.85rem; color: var(--dim); }
 a { color: var(--desk); }
 button { float: right; font: inherit; font-size: 0.85rem; color: var(--fg); background: var(--bg);
   border: 1px solid var(--line); border-radius: 5px; padding: 0.2rem 0.7rem; cursor: pointer; }
-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+table { clear: both; width: 100%; border-collapse: collapse; margin: 1rem 0; }
 th { text-align: left; background: var(--th); color: var(--head); }
 th, td { padding: 0.3rem 0.6rem; border-bottom: 1px solid var(--line); }
 td:first-child, td:nth-last-child(-n+2), th:nth-last-child(-n+2) { text-align: right; }
@@ -33,6 +36,7 @@ input { font: inherit; color: var(--fg); background: var(--bg); border: 1px soli
 </head>
 <body>
 <button id="mode" type="button">Light / dark</button>
+<a class="logo" href="https://github.com/isene/grade" title="grade on GitHub">{{LOGO}}</a>
 <h1>The energy league</h1>
 <p>{{N}} of the most-used Linux programs, graded A to G by the power they draw while nobody uses them.
 A program at A draws under 1 mW. Each grade after it allows about three times as much.</p>

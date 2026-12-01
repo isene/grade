@@ -219,7 +219,8 @@ def page() -> None:
     missing = [r[3] for r in res if not r[5]]
     tally = " ".join(f'<span class="g {g}">{g} {count[g]}</span>' for g in GRADES)
     out = (HERE / "page.html").read_text()
-    for k, v in {"{{ROWS}}": rows_html, "{{TALLY}}": tally, "{{N}}": str(len(ok)), "{{DAY}}": day,
+    logo = (HERE.parent / "logo.svg").read_text().replace('width="256" height="256"', 'width="120" height="120"')
+    for k, v in {"{{LOGO}}": logo.strip(), "{{ROWS}}": rows_html, "{{TALLY}}": tally, "{{N}}": str(len(ok)), "{{DAY}}": day,
                  "{{MISSING}}": (f"<p>Did not start here: {e(', '.join(missing))}.</p>" if missing else "")}.items():
         out = out.replace(k, v)
     (HERE.parent / "docs").mkdir(exist_ok=True)

@@ -13,11 +13,14 @@
 body { margin: 0; padding: 1.5rem; background: var(--bg); color: var(--fg); font: 1rem/1.5 system-ui, sans-serif; }
 h1 { margin: 0 0 0.5rem; font-size: 2rem; color: var(--head); }
 p { max-width: 46rem; margin: 0.6rem 0; }
+.logo { float: left; margin: 0 1.2rem 0.5rem 0; }
+@media (max-width: 30rem) { .logo svg { width: 72px; height: 72px; } h1 { font-size: 1.6rem; } }
+th, td.k { white-space: nowrap; }
 .note { font-size: 0.85rem; color: var(--dim); }
 a { color: var(--desk); }
 button { float: right; font: inherit; font-size: 0.85rem; color: var(--fg); background: var(--bg);
   border: 1px solid var(--line); border-radius: 5px; padding: 0.2rem 0.7rem; cursor: pointer; }
-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+table { clear: both; width: 100%; border-collapse: collapse; margin: 1rem 0; }
 th { text-align: left; background: var(--th); color: var(--head); }
 th, td { padding: 0.3rem 0.6rem; border-bottom: 1px solid var(--line); }
 td:first-child, td:nth-last-child(-n+2), th:nth-last-child(-n+2) { text-align: right; }
@@ -33,6 +36,24 @@ input { font: inherit; color: var(--fg); background: var(--bg); border: 1px soli
 </head>
 <body>
 <button id="mode" type="button">Light / dark</button>
+<a class="logo" href="https://github.com/isene/grade" title="grade on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="120" height="120" role="img" aria-label="grade logo">
+  <g font-family="DejaVu Sans, Verdana, sans-serif" font-weight="700" font-size="21">
+    <polygon points="20,22 103,22 116,35 103,48 20,48" fill="#008700"/>
+    <text x="32" y="43" fill="#fff">A</text>
+    <polygon points="20,53 123,53 136,66 123,79 20,79" fill="#5faf00"/>
+    <text x="32" y="74" fill="#fff">B</text>
+    <polygon points="20,84 143,84 156,97 143,110 20,110" fill="#afd700"/>
+    <text x="32" y="105" fill="#1a1a1a">C</text>
+    <polygon points="20,115 163,115 176,128 163,141 20,141" fill="#d7d700"/>
+    <text x="32" y="136" fill="#1a1a1a">D</text>
+    <polygon points="20,146 183,146 196,159 183,172 20,172" fill="#ffaf00"/>
+    <text x="32" y="167" fill="#1a1a1a">E</text>
+    <polygon points="20,177 203,177 216,190 203,203 20,203" fill="#ff5f00"/>
+    <text x="32" y="198" fill="#fff">F</text>
+    <polygon points="20,208 223,208 236,221 223,234 20,234" fill="#e00000"/>
+    <text x="32" y="229" fill="#fff">G</text>
+  </g>
+</svg></a>
 <h1>The energy league</h1>
 <p>94 of the most-used Linux programs, graded A to G by the power they draw while nobody uses them.
 A program at A draws under 1 mW. Each grade after it allows about three times as much.</p>
