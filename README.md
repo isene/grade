@@ -60,6 +60,7 @@ The author's own programs, at rest:
 | torii | login-page finder for café Wi-Fi | A | 0.0 | 0.0 |
 | herald | desktop notifications | A | 0.0 | 0.0 |
 | roam | Wi-Fi and VPN | A | 0.0 | 0.0 |
+| ferry | folder sync through one relay | A | 0.0 | 0.0 |
 | deck `-o` | terminal front for Claude Code | A | 0.0 | 0.0 |
 | deck | the same, with a Claude Code session waiting inside, paused after a minute | A | 0.0 | 0.0 |
 | glass `-o` | terminal, in assembly, 3 windows | A | 0.0 | 0.0 |
